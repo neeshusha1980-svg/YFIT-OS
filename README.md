@@ -2,15 +2,15 @@
 
 Yfit OS is a Debian GNU/Linux 13 (Trixie), AMD64 live desktop distribution using XFCE. The repository builds a real hybrid ISO with Debian live-build, includes Debian's live installer infrastructure and Calamares, and configures a Yfit-branded XFCE session.
 
-> **Current state:** the build configuration and source assets are prepared. No ISO has been built or boot-tested yet. This workspace runs Android 17 on ARM64 in Termux and has no Debian live-build toolchain, so it cannot produce or run the AMD64 image. Do not use this as a released OS until a Debian 13 AMD64 build and VM release checks have completed.
+> **Current state:** GitHub Actions has produced and structurally verified a Debian 13 AMD64 hybrid ISO. The workflow artifact contains the ISO and checksum; no ISO is committed to this repository. A successful build verifies the live payload and BIOS/UEFI boot entries, but does not replace live-session, installer, or hardware testing.
 
 ## What is included
 
 - Debian 13 Trixie packages, systemd, APT, Linux AMD64 kernel, GRUB BIOS/UEFI boot, and Debian live boot.
 - XFCE session, LightDM, Thunar, XFCE Terminal and settings, NetworkManager, UDisks2, GVfs, BlueZ, PipeWire, CUPS, and standard desktop utilities.
 - Debian repository firmware packages (`non-free-firmware` included); hardware capability still depends on the actual device and firmware support.
-- Yfit color palette, original SVG mark and wallpaper, a vendored Fredoka variable font (OFL), and original Lucide-derived SVG icons (MIT). The icon theme inherits from Adwaita/hicolor; Papirus is not installed.
-- Plank, Picom (XRender backend), XFCE panels/workspaces, and the Debian-packaged Calamares installer with Yfit installer branding. The GRUB ISO includes Debian Installer's live install menu as an alternate supported installer path.
+- Yfit yellow/green color palette, original SVG mark and wallpaper, a vendored Fredoka variable font (OFL), and Lucide-derived SVG icons (MIT). The icon theme inherits from Adwaita/hicolor; Papirus is not installed.
+- A centered Plank dock with a translucent, edge-lit Yfit surface; Picom (XRender backend) composites the dock without making application windows translucent. XFCE panels/workspaces and the Debian-packaged Calamares installer use Yfit branding. The GRUB ISO includes Debian Installer's live install menu as an alternate supported installer path.
 - AppArmor, UFW with deny-incoming/allow-outgoing defaults, unattended security updates, and a per-boot random password for the temporary live account.
 
 ## Quick start
